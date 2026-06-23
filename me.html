@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Petchefy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --coral:#ff5757;--coral-d:#ec4747;--cream:#f8ede1;--ink:#231f20;
+    --muted:#8a7f76;--dash:#c6bcb0;--line:rgba(35,31,32,.13);
+    --font:"Figtree",-apple-system,system-ui,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--cream);color:var(--ink);font-family:var(--font);-webkit-font-smoothing:antialiased}
+  .wrap{width:100%;margin:0 auto;background:var(--cream);min-height:100vh}
+
+  .promo{background:var(--coral);color:#fff;text-align:center;font-weight:700;font-size:1.06rem;line-height:1.3;padding:16px 18px}
+
+  header{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;column-gap:8px;padding:14px 16px 6px}
+  .back{justify-self:start;display:inline-flex;align-items:center;gap:6px;color:var(--ink);text-decoration:none;font-size:1rem;font-weight:500;white-space:nowrap}
+  .back svg{width:12px;height:12px}
+  .logo{height:20px;width:auto;justify-self:center}
+  .step{justify-self:end;color:var(--coral);font-weight:600;font-size:.9rem;white-space:nowrap}
+
+  .progress{display:flex;align-items:center;padding:14px 22px 6px}
+  .progress .seg{flex:1;height:2px;background:var(--line)}
+  .progress .node{width:13px;height:13px;border-radius:50%;border:2px solid var(--line);background:var(--cream);flex:none}
+  .progress .node.on{border-color:var(--coral);background:var(--coral)}
+
+  .illus{display:block;margin:20px auto 0;width:min(360px,80%);height:auto}
+
+  main{padding:8px 24px 150px;text-align:center}
+  .sentence{display:flex;flex-wrap:wrap;justify-content:center;align-items:baseline;
+    gap:6px 18px;font-size:clamp(1.55rem,6.6vw,2.05rem);font-weight:500;color:var(--ink);margin-top:44px}
+  .numin{font:inherit;width:3.4ch;text-align:center;border:none;border-bottom:3px dashed var(--dash);
+    background:transparent;color:var(--muted);outline:none;padding:0 2px 6px;-moz-appearance:textfield}
+  .numin::-webkit-outer-spin-button,.numin::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+  .numin.set{color:var(--coral);border-bottom-color:var(--coral)}
+  #named{display:none}
+
+  .names{margin-top:8px}
+  .namerow{display:flex;justify-content:center;align-items:baseline;gap:10px;margin-top:30px;animation:rowIn .28s ease both}
+  .amp{font-size:clamp(1.55rem,6.6vw,2.05rem);font-weight:500;color:var(--ink)}
+  .namein{font-size:clamp(1.4rem,6vw,1.85rem);font-weight:500;text-align:center;border:none;
+    border-bottom:3px dashed var(--dash);background:transparent;color:var(--coral);outline:none;
+    padding:0 8px 8px;min-width:280px;max-width:80vw}
+  .namein::placeholder{color:var(--muted)}
+  .namein.filled{border-bottom-color:var(--coral)}
+
+  .footbar{position:fixed;left:0;right:0;bottom:0;background:var(--cream);border-top:1px solid var(--line);
+    padding:24px 20px 36px;display:flex;justify-content:center;
+    opacity:0;transform:translateY(12px);pointer-events:none;
+    transition:opacity .3s ease,transform .3s ease}
+  .footbar.ready{opacity:1;transform:translateY(0);pointer-events:auto}
+  .cta{border:none;cursor:pointer;background:var(--coral);color:#fff;font-family:var(--font);
+    font-weight:700;font-size:1.18rem;padding:18px 62px;border-radius:999px;transition:background .15s}
+  .cta:hover{background:var(--coral-d)}
+  @keyframes rowIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="promo">Welcome! Your first box is 50% off.</div>
+    <header>
+      <a class="back" href="index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>back</a>
+      <img class="logo" src="assets/logo.png" alt="Petchefy" />
+      <span class="step">Me (1/4)</span>
+    </header>
+    <div class="progress">
+      <span class="node on"></span><span class="seg"></span>
+      <span class="node"></span><span class="seg"></span>
+      <span class="node"></span><span class="seg"></span>
+      <span class="node"></span>
+    </div>
+
+    <img class="illus" src="assets/dogs.webp" alt="Petchefy dogs" />
+
+    <main>
+      <div class="sentence">
+        <span>I have</span>
+        <input class="numin" id="num" type="number" min="0" max="9" inputmode="numeric" value="0" aria-label="number of dogs" />
+        <span id="dogword">dogs</span>
+        <span id="named">named</span>
+      </div>
+      <div class="names" id="names"></div>
+    </main>
+    <div class="footbar" id="footbar"><button class="cta" id="cta">Continue</button></div>
+  </div>
+
+<script>
+  var params=new URLSearchParams(location.search);
+  var count=parseInt(params.get('n')||'0',10); if(isNaN(count))count=0;
+  var names=[];
+  if(params.get('name1'))names[0]=params.get('name1');
+  if(params.get('name2'))names[1]=params.get('name2');
+
+  var num=document.getElementById('num');
+  var dogword=document.getElementById('dogword');
+  var named=document.getElementById('named');
+  var namesEl=document.getElementById('names');
+  var cta=document.getElementById('cta');
+  var footbar=document.getElementById('footbar');
+
+  function makeRow(i){
+    var row=document.createElement('div'); row.className='namerow';
+    if(i>=1){ var a=document.createElement('span'); a.className='amp'; a.textContent='&'; row.appendChild(a); }
+    var inp=document.createElement('input'); inp.className='namein'; inp.type='text';
+    inp.placeholder="enter pet’s name"; inp.value=names[i]||'';
+    if(inp.value) inp.classList.add('filled');
+    inp.dataset.i=i;
+    inp.addEventListener('input',function(e){
+      var idx=+e.target.dataset.i; names[idx]=e.target.value;
+      e.target.classList.toggle('filled', !!e.target.value.trim());
+      // reveal next field once this one has a value
+      if(e.target.value.trim() && idx===visibleCount-1 && idx+1<count){
+        visibleCount++; namesEl.appendChild(makeRow(idx+1));
+      }
+      updateCta();
+    });
+    row.appendChild(inp);
+    return row;
+  }
+
+  var visibleCount=0;
+  function buildNames(){
+    namesEl.innerHTML=''; visibleCount=0;
+    if(count>=1){
+      var filled=names.filter(function(n){return n&&n.trim();}).length;
+      visibleCount=Math.min(count, filled+1);
+      for(var i=0;i<visibleCount;i++) namesEl.appendChild(makeRow(i));
+    }
+  }
+  function updateCta(){
+    var ok=count>=1;
+    for(var i=0;i<count;i++){ if(!(names[i]&&names[i].trim())) ok=false; }
+    footbar.classList.toggle('ready', ok);
+  }
+  function renderTop(){
+    num.value=count;
+    num.classList.toggle('set', count>0);
+    dogword.textContent = count===1?'dog':'dogs';
+    named.style.display = count>=1?'inline':'none';
+  }
+  num.addEventListener('input',function(){
+    var v=parseInt(num.value,10); if(isNaN(v))v=0; if(v<0)v=0; if(v>9)v=9;
+    count=v; num.value=v;
+    if(names.length>count) names.length=count;
+    renderTop(); buildNames(); updateCta();
+  });
+
+  renderTop(); buildNames(); updateCta();
+
+  // Continue -> offer page, carrying the dog name(s) forward
+  cta.addEventListener('click',function(){
+    var q='?n='+count;
+    for(var i=0;i<count;i++){ if(names[i]&&names[i].trim()) q+='&name'+(i+1)+'='+encodeURIComponent(names[i].trim()); }
+    location.href='offer.html'+q;
+  });
+
+  // dev test: ?test=count simulates typing count + names via real input events
+  if(params.get('test')){
+    var tc=parseInt(params.get('test'),10)||2;
+    var demoNames=['Jason','Rex','Luna','Max'];
+    setTimeout(function(){
+      num.value=String(tc); num.dispatchEvent(new Event('input',{bubbles:true}));
+      var step=function(i){
+        var fields=namesEl.querySelectorAll('.namein');
+        if(i>=tc || !fields[i]) return;
+        fields[i].value=demoNames[i]; fields[i].dispatchEvent(new Event('input',{bubbles:true}));
+        setTimeout(function(){ step(i+1); }, 250);
+      };
+      setTimeout(function(){ step(0); }, 200);
+    }, 80);
+  }
+</script>
+</body>
+</html>

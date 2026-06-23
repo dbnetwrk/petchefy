@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Petchefy — Your Plan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800;900&family=Caveat:wght@600;700&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --coral:#ff5757;--coral-d:#ec4747;--cream:#f8ede1;--cream2:#fdf7ef;--ink:#231f20;
+    --muted:#6f655d;--green:#3f7d5b;--dark:#23312b;--dash:#c6bcb0;--line:rgba(35,31,32,.12);
+    --font:"Figtree",-apple-system,system-ui,sans-serif;--hand:"Caveat",cursive;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:#efe6da;color:var(--ink);font-family:var(--font);-webkit-font-smoothing:antialiased}
+  .wrap{width:100%;max-width:480px;margin:0 auto;background:#fff;min-height:100vh;position:relative;overflow:hidden}
+  img{display:block;max-width:100%}
+  .u{position:relative;white-space:nowrap}
+  .u::after{content:"";position:absolute;left:-2px;right:-2px;bottom:2px;height:7px;border-radius:6px;
+    background:var(--coral);opacity:.85;z-index:-1}
+  h2{font-weight:900;font-size:clamp(1.7rem,7.4vw,2.2rem);line-height:1.12;letter-spacing:-.02em}
+
+  /* promo + header */
+  .promo{background:var(--dark);color:#fff;text-align:center;font-weight:600;font-size:1rem;padding:14px 18px}
+  header{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;column-gap:8px;padding:14px 16px 6px}
+  .back{justify-self:start;display:inline-flex;align-items:center;gap:6px;color:var(--ink);text-decoration:none;font-size:1rem;font-weight:500;white-space:nowrap}
+  .back svg{width:12px;height:12px}
+  .logo{height:20px;width:auto;justify-self:center}
+  .step{justify-self:end;color:var(--coral);font-weight:600;font-size:.9rem;white-space:nowrap}
+  .progress{display:flex;align-items:center;padding:12px 22px 0}
+  .progress .seg{flex:1;height:2px;background:var(--ink)}
+  .progress .seg.off{background:var(--line)}
+  .progress .node{width:13px;height:13px;border-radius:50%;border:2px solid var(--ink);background:#fff;flex:none}
+  .progress .node.off{border-color:var(--line)}
+  .progress .node.on{border-color:var(--coral);background:var(--coral)}
+  .progress .node.done{border-color:var(--ink);background:var(--ink)}
+
+  section{padding:46px 26px}
+  .cream{background:var(--cream)}
+  .center{text-align:center}
+
+  /* hero */
+  .hero h1{font-weight:900;font-size:clamp(1.9rem,8.2vw,2.4rem);line-height:1.1;letter-spacing:-.02em}
+  .hero .bigname{display:block;font-size:clamp(2.6rem,13vw,3.6rem);margin:6px 0 4px}
+  .hero .bigname .u::after{height:9px;bottom:6px}
+  .lead{color:var(--muted);font-size:clamp(1.08rem,4.7vw,1.22rem);line-height:1.45;margin:20px auto 0;max-width:24em;font-weight:500}
+  .lead b{color:var(--ink);font-weight:800}
+  .heroimg{margin:26px auto 0;width:96%}
+
+  /* price block */
+  .price{font-weight:800;font-size:1.18rem;margin:8px 0 2px;text-align:center}
+  .price .was{color:var(--muted);text-decoration:line-through;font-weight:700;margin-right:4px}
+  .price .now{color:var(--green)}
+  .subnote{color:var(--muted);text-align:center;font-size:1.02rem;margin-top:2px}
+  .cta{display:block;width:100%;border:none;cursor:pointer;background:var(--coral);color:#fff;font-family:var(--font);
+    font-weight:800;font-size:1.2rem;padding:19px;border-radius:12px;margin-top:16px;text-align:center;text-decoration:none;transition:background .15s}
+  .cta:hover{background:var(--coral-d)}
+  .orsplit{text-align:center;color:var(--muted);margin:14px 0 10px;font-weight:600}
+  .altlink{display:block;text-align:center;color:var(--coral);font-weight:700;font-size:1.12rem;text-decoration:underline;text-underline-offset:3px}
+
+  .recipes{text-align:center;font-size:1.2rem;font-weight:500;color:var(--ink);margin-bottom:10px}
+
+  /* benefits */
+  .benefits{list-style:none;margin:30px auto 0;max-width:26em}
+  .benefits li{display:flex;gap:14px;align-items:flex-start;font-size:1.12rem;line-height:1.4;margin-bottom:20px;color:var(--ink)}
+  .benefits li b{font-weight:800}
+  .chk{flex:none;width:22px;height:22px;margin-top:2px;color:var(--green)}
+
+  .collage{display:grid;grid-template-columns:1.15fr .85fr;grid-template-rows:auto auto;gap:12px;margin-top:30px}
+  .collage img{width:100%;height:100%;object-fit:cover;border-radius:4px}
+  .collage .tall{grid-row:1/3}
+
+  /* full-bleed photo */
+  .bleed{width:100%;height:240px;object-fit:cover;display:block}
+
+  /* reassurance grid */
+  .reassure{display:grid;grid-template-columns:1fr 1fr;gap:34px 20px;margin-top:34px}
+  .reassure .it{text-align:center}
+  .reassure .ic{width:38px;height:38px;margin:0 auto 12px;color:var(--ink)}
+  .reassure p{font-size:1.04rem;line-height:1.35;color:var(--ink)}
+
+  /* bowl callouts */
+  .bowlwrap{position:relative;margin:18px auto 0;width:78%}
+  .callout{position:absolute;font-family:var(--hand);font-size:1.35rem;font-weight:700;line-height:1.05}
+  .callout.l{left:-14px;top:2px;color:var(--green)}
+  .callout.r{right:-10px;top:18px;color:var(--green);text-align:right}
+  .callout .arw{display:block;color:var(--coral);font-size:1.1rem}
+  .heart{color:var(--coral)}
+  .nutri{display:block;text-align:center;color:var(--coral);font-weight:700;font-size:1.12rem;text-decoration:underline;text-underline-offset:3px;margin-top:22px}
+
+  .ghostbtn{display:inline-block;border:2px solid var(--coral);color:var(--coral);font-weight:800;font-size:1.08rem;
+    padding:14px 26px;border-radius:10px;background:transparent;text-decoration:none;margin-top:24px}
+
+  /* reviews */
+  .stars{color:var(--coral);font-size:1.5rem;letter-spacing:3px;margin:8px 0 14px}
+  .revsub{font-weight:800;font-size:1.18rem;line-height:1.4;max-width:24em;margin:0 auto}
+  .carou{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;margin-top:30px;padding-bottom:6px;-webkit-overflow-scrolling:touch}
+  .card{flex:none;width:86%;scroll-snap-align:center;background:#eef2ec;border-radius:6px;padding:26px 22px;text-align:center}
+  .card img{width:128px;height:128px;object-fit:cover;border-radius:6px;margin:0 auto 18px}
+  .card .q{font-size:1.12rem;line-height:1.45;color:#2b3a30;font-weight:500}
+  .card .who{font-weight:800;margin-top:16px;color:var(--ink)}
+  .dots{display:flex;gap:9px;justify-content:center;margin-top:20px}
+  .dots span{width:11px;height:11px;border-radius:50%;background:var(--dash)}
+  .dots span.on{background:var(--dark)}
+
+  /* dark peace-of-mind */
+  .dark{background:var(--dark);color:#fff}
+  .dark h2{color:#fff}
+  .dark .lead{color:rgba(255,255,255,.82)}
+  .badges{display:grid;grid-template-columns:1fr 1fr;gap:40px 20px;margin-top:38px}
+  .badge{text-align:center}
+  .badge .bi{height:42px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:900;letter-spacing:1px;font-size:1.5rem;margin-bottom:14px}
+  .badge p{font-size:1.02rem;line-height:1.35;color:rgba(255,255,255,.9)}
+
+  /* faq */
+  .faq{border-top:1px solid var(--line)}
+  .faq details{border-bottom:1px solid var(--line)}
+  .faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;
+    gap:16px;padding:22px 2px;font-weight:800;font-size:1.16rem;color:var(--ink)}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary .pm{flex:none;width:20px;height:20px;position:relative}
+  .faq summary .pm::before,.faq summary .pm::after{content:"";position:absolute;background:var(--ink);border-radius:2px}
+  .faq summary .pm::before{left:0;right:0;top:9px;height:2px}
+  .faq summary .pm::after{top:0;bottom:0;left:9px;width:2px;transition:transform .2s}
+  .faq details[open] summary .pm::after{transform:scaleY(0)}
+  .faq summary .q{flex:1;min-width:0}
+  .faq .ans{padding:0 2px 22px;color:var(--muted);font-size:1.06rem;line-height:1.5}
+
+  /* site footer */
+  .sitefoot{background:var(--dark);color:#fff;text-align:center;padding:52px 26px 42px}
+  .sitefoot .fmark{font-weight:900;letter-spacing:.05em;font-size:1.6rem;color:#fff;margin-bottom:10px}
+  .sitefoot .ftag{color:rgba(255,255,255,.62);font-size:1.04rem;line-height:1.45;max-width:21em;margin:0 auto 32px}
+  .sitefoot .flinks{display:flex;flex-direction:column;gap:18px;margin-bottom:30px}
+  .sitefoot .flinks a{color:rgba(255,255,255,.9);text-decoration:none;font-size:1.06rem;font-weight:500}
+  .sitefoot .fdiv{height:1px;background:rgba(255,255,255,.14);margin:6px auto 26px;max-width:160px}
+  .sitefoot .fcopy{color:rgba(255,255,255,.45);font-size:.9rem}
+
+  /* sticky footer */
+  .footbar{position:fixed;left:0;right:0;bottom:0;z-index:30}
+  .footinner{max-width:480px;margin:0 auto;background:#fff;border-top:1px solid var(--line);
+    box-shadow:0 -6px 20px rgba(0,0,0,.06);padding:12px 22px 24px;text-align:center}
+  .footinner .price{font-size:1.15rem;margin-bottom:8px}
+  .spacer{height:128px}
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="promo">You've been gifted 50% off your first box!</div>
+    <header>
+      <a class="back" href="me.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>back</a>
+      <img class="logo" src="assets/logo.png" alt="Petchefy" />
+      <span class="step">Your Plan (3/4)</span>
+    </header>
+    <div class="progress">
+      <span class="node done"></span><span class="seg"></span>
+      <span class="node done"></span><span class="seg"></span>
+      <span class="node done"></span><span class="seg off"></span>
+      <span class="node off"></span>
+    </div>
+
+    <!-- 1. HERO -->
+    <section class="hero cream center">
+      <h1>The best plan for<span class="bigname"><span class="u dn">Rex</span></span></h1>
+      <p class="lead"><b>Freshly cooked recipes</b> and <b>right-sized portions</b>, made to keep your <span class="dn">Rex</span> healthy, happy, and by your side for years.</p>
+      <img class="heroimg" src="assets/gen/g_hero.png" alt="Petchefy meal packs" onerror="this.onerror=null;this.src='assets/real/g59.png'" />
+    </section>
+
+    <!-- 2. RECIPE LIST -->
+    <section class="cream center" style="padding-top:8px">
+      <p class="recipes">Chicken &amp; Oats &bull; Beef &amp; Rice &bull; Pork &amp; Quinoa &bull; Turkey &amp; Sweet Potato</p>
+      <div class="price"><b>Trial Box:</b> <span class="was">$2.90</span> <span class="now">$1.45/day (50% OFF)</span></div>
+      <p class="subnote">Contains two weeks of food</p>
+      <a class="cta" href="#checkout">Checkout</a>
+      <p class="orsplit">or</p>
+      <a class="altlink" href="#">Switch Recipe Recommendation</a>
+    </section>
+
+    <!-- 3. FRESH APPROACH -->
+    <section class="center">
+      <h2>A <span class="u">fresh</span> approach to feeding <span class="dn">Rex</span></h2>
+      <ul class="benefits">
+        <li><svg class="chk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
+          <span>Gently cooked for <b>easy digestion, a shinier coat, and more energy</b>.</span></li>
+        <li><svg class="chk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
+          <span><b>Complete and balanced</b> nutrition for every stage of life.</span></li>
+        <li><svg class="chk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
+          <span>Made in kitchens that meet <b>human food-safety</b> standards.</span></li>
+      </ul>
+      <div class="collage">
+        <img class="tall" src="assets/gen/g_life1.png" alt="Dog being fed Petchefy" onerror="this.src='assets/eat.png'" />
+        <img src="assets/eat.png" alt="Dog eating Petchefy" />
+        <img src="assets/gen/g_life2.png" alt="Dog enjoying Petchefy" onerror="this.onerror=null;this.src='assets/eat.png'" />
+      </div>
+    </section>
+
+    <!-- 4. PLAN YOU'LL BOTH LOVE -->
+    <img class="bleed" src="assets/gen/g_box.png" alt="Petchefy delivery box" onerror="this.onerror=null;this.src='assets/real/g76.png'" />
+    <section class="cream center">
+      <h2>A plan you'll both love</h2>
+      <p class="lead">Get a trial box so <span class="dn">Rex</span> can try Petchefy. You can change or pause anytime.</p>
+      <div class="reassure">
+        <div class="it">
+          <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18" stroke-width="1.7"/><path d="M9 14l2 2 4-4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <p>Orders delivered on your schedule</p></div>
+        <div class="it">
+          <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M2 12h20M5 5l14 14M19 5L5 19"/></svg>
+          <p>Arrives frozen, fresh, and easy to store</p></div>
+        <div class="it">
+          <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14v-2a8 8 0 0116 0v2"/><rect x="3" y="14" width="4" height="6" rx="1"/><rect x="17" y="14" width="4" height="6" rx="1"/></svg>
+          <p>Support whenever you need it</p></div>
+        <div class="it">
+          <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 11-3-6.7M21 3v5h-5"/></svg>
+          <p>Adjust your plan right in your account</p></div>
+      </div>
+    </section>
+
+    <!-- 5. VET-APPROVED RECIPES -->
+    <section class="center">
+      <h2><span class="dn">Rex</span>'s box includes<br/><span class="u">3 vet-approved</span> recipes</h2>
+      <p class="lead">Developed with veterinary nutritionists and gently cooked from whole ingredients, with all the vitamins and minerals your dog needs.</p>
+      <div class="bowlwrap">
+        <span class="callout l">Real &amp; human-grade <span class="heart">&hearts;</span><span class="arw">&darr;</span></span>
+        <span class="callout r">Fresh, whole<br/>vegetables<span class="arw">&darr;</span></span>
+        <img src="assets/bowl.png" alt="Petchefy fresh food" />
+      </div>
+      <a class="nutri" href="#">Nutrition Facts</a>
+    </section>
+
+    <!-- 6. PORTIONS -->
+    <img class="bleed" src="assets/gen/g_hand.png" style="height:300px" alt="Petchefy pack" onerror="this.onerror=null;this.src='assets/real/chicken.png'" />
+    <section class="cream center">
+      <h2><span class="dn">Rex</span>'s portions, packed just right</h2>
+      <p class="lead"><span class="dn">Rex</span>'s packs arrive pre-portioned to size and needs, so it's easy to keep them <b>lean and feeling their best.</b></p>
+      <a class="ghostbtn" href="#"><span class="dn">Rex</span>'s portion details</a>
+    </section>
+
+    <!-- 7. REVIEWS -->
+    <section class="center">
+      <h2><span class="dn">Rex</span>'s in good company</h2>
+      <div class="stars">&starf;&starf;&starf;&starf;&starf;</div>
+      <p class="revsub">Thousands of fresh, healthy meals served. Meet a few of our happy pups.</p>
+      <div class="carou">
+        <div class="card">
+          <img src="assets/gen/g_testi1.png" alt="Happy dog" onerror="this.src='assets/eat.png'" />
+          <p class="q">"Our senior guy's nighttime tummy troubles stopped within a couple weeks. He runs to his bowl now, and the cost is about the same as the premium kibble we used before."</p>
+          <p class="who">— Buddy's mom</p>
+        </div>
+        <div class="card">
+          <img src="assets/gen/g_testi2.png" alt="Happy dog" onerror="this.onerror=null;this.src='assets/eat.png'" />
+          <p class="q">"Switched from a pricey bag and the difference in his coat and energy is unreal. Easy to store and even easier to serve."</p>
+          <p class="who">— Cooper's dad</p>
+        </div>
+        <div class="card">
+          <img src="assets/eat.png" alt="Happy dog" />
+          <p class="q">"My picky eater finally finishes every meal. I wish we'd started Petchefy years ago."</p>
+          <p class="who">— Daisy's human</p>
+        </div>
+      </div>
+      <div class="dots"><span class="on"></span><span></span><span></span></div>
+    </section>
+
+    <!-- 8. PEACE OF MIND -->
+    <section class="dark center">
+      <h2>Also included:<br/>peace of mind</h2>
+      <p class="lead">Petchefy is made to exceed pet-food industry standards for safety, quality, and nutrition.</p>
+      <div class="badges">
+        <div class="badge"><div class="bi">USDA</div><p>Meets requirements for human food safety</p></div>
+        <div class="badge"><div class="bi">AAFCO</div><p>Exceeds standards for dog food nutrition</p></div>
+        <div class="badge"><div class="bi"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3v6a4 4 0 008 0V3"/><path d="M6 3H4M12 3h2M14 13a4 4 0 01-8 0"/><circle cx="18" cy="16" r="3"/><path d="M18 13v-1"/></svg></div><p>On-staff vets and certified nutritionists</p></div>
+        <div class="badge"><div class="bi">WSAVA</div><p>Meets or exceeds WSAVA's pet food guidelines</p></div>
+      </div>
+    </section>
+
+    <!-- 9. FAQ -->
+    <section>
+      <h2 class="center" style="margin-bottom:8px">Still have questions?</h2>
+      <div class="faq">
+        <details><summary><span class="q">Why should I feed fresh?</span><span class="pm"></span></summary><div class="ans">Fresh, gently cooked food keeps more of its natural nutrients than highly processed kibble. Dogs tend to digest it more easily, which can mean firmer stools, more energy, and a healthier coat.</div></details>
+        <details><summary><span class="q">How do I store the food?</span><span class="pm"></span></summary><div class="ans">Your packs arrive frozen. Keep them in the freezer and move a few to the fridge as you go. Once thawed, food stays fresh in the fridge for several days.</div></details>
+        <details><summary><span class="q">Do I need to cook the food?</span><span class="pm"></span></summary><div class="ans">Nope. Petchefy is fully cooked and ready to serve. Just thaw, open, and pour into the bowl.</div></details>
+        <details><summary><span class="q">How do I transition <span class="dn">Rex</span> to fresh food?</span><span class="pm"></span></summary><div class="ans">We include a simple day-by-day guide. Most dogs transition over about a week by mixing a little more Petchefy in each day.</div></details>
+        <details><summary><span class="q">How do you determine portions?</span><span class="pm"></span></summary><div class="ans">We use the details you shared, age, weight, breed, and activity, to portion each pack to your dog's ideal daily calories.</div></details>
+        <details><summary><span class="q">What if <span class="dn">Rex</span> doesn't like the food?</span><span class="pm"></span></summary><div class="ans">It's rare, but if your dog isn't a fan we'll help you switch recipes or make it right. Your trial box is risk-free.</div></details>
+        <details><summary><span class="q">What if I'm traveling?</span><span class="pm"></span></summary><div class="ans">You can pause, skip, or reschedule deliveries anytime in your account, so your plan flexes around your life.</div></details>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="sitefoot">
+      <div class="fmark">PETCHEFY</div>
+      <div class="ftag">Freshly cooked, human-grade food for healthier, happier dogs.</div>
+      <div class="flinks">
+        <a href="#">How it works</a>
+        <a href="#">Our recipes</a>
+        <a href="#">Reviews</a>
+        <a href="#">Contact us</a>
+      </div>
+      <div class="fdiv"></div>
+      <div class="flinks">
+        <a href="#">Terms of Service</a>
+        <a href="#">Privacy Policy</a>
+      </div>
+      <div class="fcopy">&copy; 2026 Petchefy, Inc. All rights reserved.</div>
+    </footer>
+
+    <div class="spacer" id="checkout"></div>
+  </div>
+
+  <!-- sticky checkout -->
+  <div class="footbar">
+    <div class="footinner">
+      <div class="price"><b>Trial Box:</b> <span class="was">$2.90</span> <span class="now">$1.45/day (50% OFF)</span></div>
+      <a class="cta" href="#" style="margin-top:0">Checkout</a>
+    </div>
+  </div>
+
+<script>
+  // personalize with the dog's name from the funnel (?name1=)
+  var p=new URLSearchParams(location.search);
+  var name=(p.get('name1')||p.get('name')||'').trim();
+  if(name){ document.querySelectorAll('.dn').forEach(function(el){ el.textContent=name; }); }
+  document.title='Petchefy — '+(name||'Your Plan');
+</script>
+</body>
+</html>

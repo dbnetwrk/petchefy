@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Petchefy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --coral:#ff5757;
+    --coral-d:#ec4747;
+    --cream:#f8ede1;
+    --ink:#231f20;
+    --muted:#8a7f76;
+    --line:rgba(35,31,32,.13);
+    --footer:#231f20;
+    --foot-muted:rgba(255,255,255,.55);
+    --foot-press:rgba(255,255,255,.42);
+    --font:"Figtree",-apple-system,system-ui,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--cream);color:var(--ink);font-family:var(--font);-webkit-font-smoothing:antialiased}
+  .wrap{width:100%;margin:0 auto;background:var(--cream)}
+
+  /* promo bar */
+  .promo{background:var(--coral);color:#fff;text-align:center;font-weight:700;
+    font-size:1.06rem;line-height:1.3;padding:16px 18px}
+
+  /* header */
+  header{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;column-gap:8px;padding:14px 16px 6px}
+  .back{justify-self:start;display:inline-flex;align-items:center;gap:6px;color:var(--ink);text-decoration:none;font-size:1rem;font-weight:500;white-space:nowrap}
+  .back svg{width:12px;height:12px}
+  .logo{height:20px;width:auto;justify-self:center}
+
+  /* progress */
+  .progress{display:flex;align-items:center;gap:0;padding:14px 22px 6px}
+  .progress .seg{flex:1;height:2px;background:var(--line)}
+  .progress .node{width:13px;height:13px;border-radius:50%;border:2px solid var(--line);background:var(--cream);flex:none}
+  .progress .node.on{border-color:var(--coral);background:var(--coral)}
+
+  /* hero */
+  main{padding:14px 24px 0;text-align:center}
+  h1{font-weight:800;letter-spacing:-.035em;line-height:1.0;font-size:clamp(3rem,13vw,3.7rem);margin:26px 0 0}
+  .sub{color:var(--ink);opacity:.82;font-size:1.18rem;line-height:1.4;font-weight:500;
+    max-width:340px;margin:22px auto 0}
+  .cta{display:block;width:100%;margin:32px auto 0;border:none;cursor:pointer;
+    background:var(--coral);color:#fff;font-family:var(--font);font-weight:700;font-size:1.25rem;
+    padding:22px;border-radius:999px;transition:background .15s}
+  .cta:hover{background:var(--coral-d)}
+  .note{color:var(--muted);font-weight:700;font-size:1rem;margin-top:18px}
+
+  hr{border:none;border-top:1px solid var(--line);margin:34px 0 0}
+
+  /* features */
+  .features{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;padding:40px 6px 44px}
+  .feat{display:flex;flex-direction:column;align-items:center;gap:16px}
+  .feat svg{width:54px;height:54px}
+  .feat .lbl{font-weight:800;font-size:1.18rem;line-height:1.12;color:var(--ink)}
+
+  /* footer */
+  footer{background:var(--footer);color:#fff;padding:60px 24px 40px;text-align:center}
+  .press{display:flex;flex-direction:column;align-items:center;gap:26px;margin-bottom:56px}
+  .peyebrow{color:var(--foot-muted);font-weight:700;letter-spacing:.18em;font-size:.82rem;margin-bottom:8px}
+  .pbar{height:26px;border-radius:7px;background:rgba(255,255,255,.10)}
+  .flinks{display:flex;flex-direction:column;gap:24px;margin-bottom:30px}
+  .flinks a{color:#fff;text-decoration:none;font-size:1.06rem;font-weight:500;opacity:.92}
+  .copy{font-weight:700;font-size:1rem}
+
+  /* full-bleed mobile layout */
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="promo">Welcome! Your first box is 50% off.</div>
+
+    <header>
+      <a class="back" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>back</a>
+      <img class="logo" src="assets/logo.png" alt="Petchefy" />
+    </header>
+
+    <div class="progress">
+      <span class="node on"></span><span class="seg"></span>
+      <span class="node"></span><span class="seg"></span>
+      <span class="node"></span><span class="seg"></span>
+      <span class="node"></span>
+    </div>
+
+    <main>
+      <h1>Fresher food,<br>happier dogs</h1>
+      <p class="sub">A few quick questions to get your dog&rsquo;s fresh plan started.</p>
+      <button class="cta" onclick="location.href='me.html'">Continue</button>
+      <p class="note">Takes about 3 minutes per dog.</p>
+
+      <hr />
+
+      <div class="features">
+        <div class="feat">
+          <svg viewBox="0 0 48 48" fill="none" stroke="#231f20" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M8 25h32a16 16 0 0 1-32 0z"/>
+            <path d="M14 25c2.5-4.5 17.5-4.5 20 0"/>
+            <path d="M21 10c-1.6 2.2 1.6 3.8 0 6.2" stroke="#ff5757"/>
+            <path d="M27 10c-1.6 2.2 1.6 3.8 0 6.2" stroke="#ff5757"/>
+          </svg>
+          <span class="lbl">Human-grade food</span>
+        </div>
+        <div class="feat">
+          <svg viewBox="0 0 48 48" fill="none" stroke="#231f20" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="11" y="12" width="26" height="26" rx="2"/><path d="M11 21h26"/>
+            <circle cx="24" cy="29" r="3.6" fill="#ff5757" stroke="none"/>
+          </svg>
+          <span class="lbl">Ready to serve</span>
+        </div>
+        <div class="feat">
+          <svg viewBox="0 0 48 48" fill="none" stroke="#231f20" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M16 10h16v28H16z"/><path d="M29 24h.5"/>
+            <rect x="30" y="30" width="9" height="8" rx="1"/>
+            <circle cx="34.5" cy="34" r="2.4" fill="#ff5757" stroke="none"/>
+          </svg>
+          <span class="lbl">Delivered fresh</span>
+        </div>
+      </div>
+    </main>
+
+    <footer>
+      <div class="press">
+        <span class="peyebrow">AS SEEN IN</span>
+        <span class="pbar" style="width:180px"></span>
+        <span class="pbar" style="width:150px"></span>
+        <span class="pbar" style="width:190px"></span>
+        <span class="pbar" style="width:140px"></span>
+      </div>
+      <div class="flinks">
+        <a href="#">Terms of Service</a>
+        <a href="#">Privacy Policy</a>
+        <a href="#">Do not sell my personal information</a>
+      </div>
+      <div class="copy">&copy; 2026 Petchefy, Inc.</div>
+    </footer>
+  </div>
+</body>
+</html>
