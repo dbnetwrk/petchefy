@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Petchefy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --coral:#ff5757;--coral-d:#ec4747;--cream:#f8ede1;--ink:#231f20;
+    --muted:#8a7f76;--dash:#c6bcb0;--dark:#23312b;--line:rgba(35,31,32,.13);
+    --font:"Figtree",-apple-system,system-ui,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--cream);color:var(--ink);font-family:var(--font);-webkit-font-smoothing:antialiased}
+  .wrap{width:100%;max-width:480px;margin:0 auto;background:var(--cream);min-height:100vh;position:relative}
+
+  .promo{background:var(--coral);color:#fff;text-align:center;font-weight:600;font-size:1rem;line-height:1.3;padding:14px 18px}
+
+  header{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;column-gap:8px;padding:14px 16px 6px}
+  .back{justify-self:start;display:inline-flex;align-items:center;gap:6px;color:var(--ink);text-decoration:none;font-size:1rem;font-weight:500;white-space:nowrap}
+  .back svg{width:9px;height:17px;flex:none}
+  .logo{height:20px;width:auto;justify-self:center}
+  .step{justify-self:end;color:var(--coral);font-weight:600;font-size:.9rem;white-space:nowrap}
+
+  .progress{display:flex;align-items:center;padding:14px 22px 6px}
+  .progress .seg{flex:1;height:2px;background:var(--line)}
+  .progress .seg.done{background:var(--coral)}
+  .progress .node{width:13px;height:13px;border-radius:50%;border:2px solid var(--line);background:var(--cream);flex:none}
+  .progress .node.done{border-color:var(--coral);background:var(--coral)}
+  .progress .node.on{border-color:var(--coral);background:var(--cream)}
+
+  main{padding:14px 26px 160px;text-align:center}
+  .dogimg{width:min(146px,42%);height:auto;margin:6px auto 0;display:block}
+  .dogname{font-weight:800;font-size:1.3rem;color:var(--ink);margin-top:4px}
+  .intro{font-style:italic;color:var(--ink);font-size:1.02rem;line-height:1.4;max-width:24em;margin:10px auto 0}
+
+  .form{margin-top:30px}
+  .clause{display:flex;flex-wrap:wrap;justify-content:center;align-items:baseline;gap:1px 6px;
+    font-size:clamp(1.42rem,5.8vw,1.74rem);font-weight:400;color:var(--ink);line-height:1.5}
+  .clause+.clause,.rest .clause:first-child{margin-top:34px}
+  .word{color:var(--ink)}
+  .breedrow{display:flex;flex-wrap:wrap;justify-content:center;align-items:baseline;gap:1px 6px}
+
+  /* number input (age) */
+  .numin{font:inherit;width:2.6ch;text-align:center;border:none;border-bottom:3px dotted var(--dash);
+    background:transparent;color:var(--muted);outline:none;padding:0 2px 4px;-moz-appearance:textfield}
+  .numin::-webkit-outer-spin-button,.numin::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+  .numin::placeholder{color:var(--muted)}
+  .numin.filled{color:var(--coral);border-bottom-color:var(--coral)}
+
+  /* inline select styled as text */
+  .sel{appearance:none;-webkit-appearance:none;font-family:var(--font);font:inherit;
+    color:var(--coral);border:none;background:transparent;outline:none;cursor:pointer;
+    border-bottom:3px dotted var(--coral);padding:0 20px 4px 2px;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='15' height='15' viewBox='0 0 24 24' fill='none' stroke='%23ff5757' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><path d='M6 9l6 6 6-6'/></svg>");
+    background-repeat:no-repeat;background-position:right 1px bottom 9px}
+  .sel option{color:var(--ink)}
+
+  /* breed selection */
+  .rest{opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity .35s ease,transform .35s ease}
+  .rest.show{opacity:1;transform:translateY(0);pointer-events:auto}
+  .breedclause{flex-direction:column;gap:24px}
+  .chips{display:flex;flex-direction:column;align-items:center;gap:16px;width:100%}
+  .chips:empty{display:none}
+  .chip{display:inline-flex;align-items:baseline;gap:12px;color:var(--coral);
+    border-bottom:3px dotted var(--coral);padding:0 10px 8px}
+  .chip .x{cursor:pointer;color:var(--coral);font-weight:500;font-size:.9em}
+  .searchwrap{position:relative;display:inline-block}
+  .breedin{font:inherit;min-width:11ch;max-width:80vw;text-align:center;border:none;border-bottom:3px dotted var(--dash);
+    background:transparent;color:var(--ink);outline:none;padding:0 6px 4px}
+  .breedin::placeholder{color:var(--muted)}
+  .breedlist{position:absolute;left:50%;transform:translateX(-50%);top:100%;margin-top:8px;
+    background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 10px 26px rgba(0,0,0,.13);
+    max-height:240px;overflow-y:auto;width:min(290px,82vw);z-index:30;text-align:left;display:none}
+  .breedlist.open{display:block}
+  .breedlist button{display:block;width:100%;text-align:left;background:none;border:none;
+    font-family:var(--font);font-size:1.05rem;color:var(--ink);padding:12px 16px;cursor:pointer}
+  .breedlist button:hover{background:var(--cream)}
+  .everword{font-size:clamp(1.42rem,5.8vw,1.74rem)}
+  .addbreed{display:inline-block;color:var(--coral);font-weight:700;font-size:1.08rem;text-decoration:underline;text-underline-offset:3px;cursor:pointer;margin-top:28px}
+  .helper{font-style:italic;color:var(--muted);font-size:1rem;line-height:1.4;max-width:24em;margin:24px auto 0}
+  .helper .ulink{color:var(--coral);text-decoration:underline;cursor:pointer;font-style:italic}
+
+  .footbar{position:fixed;left:0;right:0;bottom:0;display:flex;justify-content:center;
+    background:var(--cream);border-top:1px solid var(--line);padding:24px 20px 36px;
+    opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity .3s ease,transform .3s ease}
+  .footbar.ready{opacity:1;transform:translateY(0);pointer-events:auto}
+  .cta{border:none;cursor:pointer;background:var(--coral);color:#fff;font-family:var(--font);
+    font-weight:700;font-size:1.18rem;padding:18px 64px;border-radius:999px;transition:background .15s}
+  .cta:hover{background:var(--coral-d)}
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="promo">You've been gifted 50% off your first purchase!</div>
+    <header>
+      <a class="back" id="backlink" href="zip.html"><svg viewBox="8.5 5.5 7 13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>back</a>
+      <img class="logo" src="assets/logo.png" alt="Petchefy" />
+      <span class="step">My Dogs (2/4)</span>
+    </header>
+    <div class="progress">
+      <span class="node done"></span><span class="seg done"></span>
+      <span class="node on"></span><span class="seg"></span>
+      <span class="node"></span><span class="seg"></span>
+      <span class="node"></span>
+    </div>
+
+    <main>
+      <img class="dogimg" src="assets/gen/dog_illus.png" alt="Your dog" onerror="this.onerror=null;this.src='assets/dogs.webp'" />
+      <div class="dogname" id="dogname">Your dog</div>
+      <p class="intro">Time to tell us about <span class="dn2">your dog</span> (the best part!) This will only take about 2 minutes.</p>
+
+      <div class="form">
+        <div class="clause c1">
+          <select id="gender" class="sel" aria-label="gender">
+            <option value="She">She</option>
+            <option value="He">He</option>
+            <option value="They">They</option>
+          </select>
+          <span class="word" id="isWord">is</span>
+          <input id="age" class="numin" type="text" inputmode="numeric" maxlength="2" placeholder="0" aria-label="age" />
+          <select id="unit" class="sel" aria-label="age unit">
+            <option value="years">years</option>
+            <option value="months">months</option>
+          </select>
+        </div>
+
+        <div class="rest" id="rest">
+          <div class="clause c2">
+            <span class="word" id="genderWord">She</span>
+            <select id="spay" class="sel" aria-label="spayed or neutered">
+              <option value="is">is</option>
+              <option value="isn't">isn't</option>
+              <option value="not-sure">not sure if</option>
+            </select>
+            <span class="word" id="spayWord">spayed</span>
+          </div>
+
+          <div class="clause c3">
+            <span class="word">and is the</span>
+            <select id="super" class="sel" aria-label="best quality">
+              <option value="cutest">cutest</option>
+              <option value="goofiest">goofiest</option>
+              <option value="sweetest">sweetest</option>
+              <option value="smartest">smartest</option>
+              <option value="silliest">silliest</option>
+              <option value="best">best</option>
+            </select>
+          </div>
+
+          <div class="clause c4 breedclause">
+            <div class="chips" id="chips"></div>
+            <div class="breedrow">
+              <span class="searchwrap" id="searchWrap">
+                <input id="breedSearch" class="breedin" type="text" autocomplete="off" placeholder="type and select breed" aria-label="breed" />
+                <div class="breedlist" id="breedList"></div>
+              </span>
+              <span class="word everword">ever.</span>
+            </div>
+          </div>
+          <a class="addbreed" id="addBreed" style="display:none">Add another breed</a>
+          <p class="helper" id="breedHelper">If <span class="dn2">your dog</span> is a mix, you can pick multiple breeds, or <span class="ulink" id="unknownMix">unknown mix-breed</span>.</p>
+        </div>
+      </div>
+    </main>
+
+    <div class="footbar" id="footbar"><button class="cta" id="cta">Continue</button></div>
+  </div>
+
+<script>
+  var p=new URLSearchParams(location.search);
+  var n=parseInt(p.get('n')||'1',10); if(isNaN(n)||n<1)n=1;
+  var idx=parseInt(p.get('dog')||'0',10); if(isNaN(idx)||idx<0)idx=0;
+  var dogNames=[ (p.get('name1')||'').trim(), (p.get('name2')||'').trim() ];
+  var dogName=dogNames[idx]||'your dog';
+  document.getElementById('dogname').textContent=dogName;
+  document.querySelectorAll('.dn2').forEach(function(el){ el.textContent=dogName; });
+  document.title='Petchefy — '+dogName;
+  // back goes to previous dog, or to the zip page for the first dog
+  if(idx>0){ var bq=carry(); document.getElementById('backlink').href='dog.html?'+bq+'&dog='+(idx-1); }
+
+  var gender=document.getElementById('gender');
+  var age=document.getElementById('age');
+  var unit=document.getElementById('unit');
+  var spay=document.getElementById('spay');
+  var sup=document.getElementById('super');
+  var genderWord=document.getElementById('genderWord');
+  var spayWord=document.getElementById('spayWord');
+  var rest=document.getElementById('rest');
+  var chips=document.getElementById('chips');
+  var searchWrap=document.getElementById('searchWrap');
+  var breedSearch=document.getElementById('breedSearch');
+  var breedList=document.getElementById('breedList');
+  var addBreed=document.getElementById('addBreed');
+  var breedHelper=document.getElementById('breedHelper');
+  var unknownMix=document.getElementById('unknownMix');
+  var footbar=document.getElementById('footbar');
+  var cta=document.getElementById('cta');
+
+  // size each inline dropdown to fit its SELECTED text, not its widest option
+  var sizer=document.createElement('span');
+  sizer.style.cssText='position:absolute;left:-9999px;top:0;visibility:hidden;white-space:pre';
+  document.body.appendChild(sizer);
+  function fitSelect(sel){
+    var cs=getComputedStyle(sel);
+    sizer.style.fontFamily=cs.fontFamily; sizer.style.fontSize=cs.fontSize;
+    sizer.style.fontWeight=cs.fontWeight; sizer.style.fontStyle=cs.fontStyle;
+    sizer.textContent=sel.options[sel.selectedIndex].text;
+    sel.style.width=(sizer.offsetWidth+24)+'px';
+  }
+  function fitAll(){ [gender,unit,spay,sup].forEach(fitSelect); }
+  window.addEventListener('resize', fitAll);
+
+  var breeds=[], adding=false;
+
+  var BREEDS=["Labrador Retriever","Golden Retriever","German Shepherd","French Bulldog","Bulldog","Poodle",
+    "Beagle","Rottweiler","Dachshund","Yorkshire Terrier","Boxer","Australian Shepherd","Siberian Husky",
+    "Cavalier King Charles Spaniel","Great Dane","Doberman Pinscher","Shih Tzu","Miniature Schnauzer",
+    "Pembroke Welsh Corgi","Border Collie","Australian Cattle Dog","Bernese Mountain Dog","Pomeranian",
+    "Boston Terrier","Havanese","Cane Corso","Mastiff","Chihuahua","Maltese","Vizsla","Weimaraner",
+    "Cocker Spaniel","Shetland Sheepdog","Pit Bull","American Staffordshire Terrier","Bichon Frise",
+    "Newfoundland","Rhodesian Ridgeback","Bloodhound","West Highland White Terrier","Whippet","Basset Hound",
+    "Akita","Saint Bernard","Papillon","Bullmastiff","Samoyed","Brittany","Chow Chow","English Springer Spaniel",
+    "Pug","Portuguese Water Dog","Alaskan Malamute","Hygenhund","Goldendoodle","Labradoodle","Cockapoo",
+    "Unknown mix-breed"];
+
+  function syncWords(){
+    var g=gender.value;
+    genderWord.textContent=(g==='They'?'They':g);
+    spayWord.textContent=(g==='He'?'neutered':'spayed');
+  }
+  function singularUnit(){
+    var one=age.value.trim()==='1';
+    unit.options[0].textContent=one?'year':'years';
+    unit.options[1].textContent=one?'month':'months';
+  }
+
+  function update(){
+    var hasAge=age.value.trim()!=='';
+    rest.classList.toggle('show', hasAge);
+    footbar.classList.toggle('ready', hasAge && breeds.length>0);
+  }
+
+  gender.addEventListener('change', function(){ syncWords(); fitAll(); });
+  spay.addEventListener('change', fitAll);
+  sup.addEventListener('change', fitAll);
+  unit.addEventListener('change', fitAll);
+  age.addEventListener('input', function(){
+    age.value=age.value.replace(/\D/g,'').slice(0,2);
+    age.classList.toggle('filled', age.value!=='');
+    singularUnit(); fitAll();
+    update();
+  });
+
+  function renderBreeds(){
+    chips.innerHTML='';
+    breeds.forEach(function(bd,i){
+      var c=document.createElement('div'); c.className='chip';
+      var x=document.createElement('span'); x.className='x'; x.textContent='×';
+      x.addEventListener('click', function(){ breeds.splice(i,1); adding=false; renderBreeds(); update(); });
+      var t=document.createElement('span'); t.textContent=bd;
+      c.appendChild(x); c.appendChild(t); chips.appendChild(c);
+    });
+    var has=breeds.length>0;
+    searchWrap.style.display=(!has||adding)?'inline-block':'none';
+    addBreed.style.display=(has&&!adding)?'inline-block':'none';
+    breedHelper.style.display=has?'none':'block';
+    if(searchWrap.style.display==='none'){ breedList.classList.remove('open'); }
+  }
+  function addChip(bd){
+    if(breeds.indexOf(bd)<0) breeds.push(bd);
+    breedSearch.value=''; breedList.innerHTML=''; breedList.classList.remove('open');
+    adding=false; renderBreeds(); update();
+  }
+  breedSearch.addEventListener('input', function(){
+    var q=breedSearch.value.trim().toLowerCase();
+    breedList.innerHTML='';
+    if(!q){ breedList.classList.remove('open'); return; }
+    var m=BREEDS.filter(function(bd){ return bd.toLowerCase().indexOf(q)>=0 && breeds.indexOf(bd)<0; }).slice(0,8);
+    m.forEach(function(bd){
+      var btn=document.createElement('button'); btn.type='button'; btn.textContent=bd;
+      btn.addEventListener('click', function(){ addChip(bd); });
+      breedList.appendChild(btn);
+    });
+    breedList.classList.toggle('open', m.length>0);
+  });
+  addBreed.addEventListener('click', function(e){ e.preventDefault(); adding=true; renderBreeds(); breedSearch.focus(); });
+  unknownMix.addEventListener('click', function(e){ e.preventDefault(); addChip('Unknown mix-breed'); });
+  document.addEventListener('click', function(e){
+    if(!searchWrap.contains(e.target)) breedList.classList.remove('open');
+  });
+
+  function carry(){
+    var keys=['n','name1','name2','owner','zip','email'], parts=[];
+    keys.forEach(function(k){ var v=p.get(k); if(v) parts.push(k+'='+encodeURIComponent(v)); });
+    return parts.join('&');
+  }
+  cta.addEventListener('click', function(){
+    if(!(age.value.trim()!=='' && breeds.length>0)) return;
+    var base=carry();
+    if(idx+1<n && dogNames[idx+1]){ location.href='dog.html?'+base+'&dog='+(idx+1); }
+    else { location.href='offer.html?'+base; }
+  });
+
+  syncWords(); singularUnit(); fitAll(); renderBreeds(); update();
+</script>
+</body>
+</html>

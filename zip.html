@@ -115,7 +115,7 @@
     keys.forEach(function(k){ var v=p.get(k); if(v) parts.push(k+'='+encodeURIComponent(v)); });
     parts.push('zip='+encodeURIComponent(zip.value));
     parts.push('email='+encodeURIComponent(email.value.trim()));
-    location.href='offer.html?'+parts.join('&');
+    location.href='dog.html?'+parts.join('&')+'&dog=0';
   });
 
   // dev: ?test=1 prefills to preview the revealed state
